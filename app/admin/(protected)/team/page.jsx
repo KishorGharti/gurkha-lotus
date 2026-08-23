@@ -15,9 +15,8 @@ const getInitials = (name) =>
 
 const EMPTY_FORM = { name: '', role: '', phone: '', facebook: '' }
 const TEAM_LIMIT = 20
-const DEFAULT_PHOTO_POS = { cropX: 50, cropY: 50, zoom: 1 }
+const DEFAULT_PHOTO_POS = { cropX: 50, cropY: 50, zoom: 1 };
 
-// Expected national-number length per country calling code, for basic format validation.
 const PHONE_RULES = [
   { code: '+977', country: 'Nepal',        digits: 10 },
   { code: '+91',  country: 'India',        digits: 10 },
@@ -29,7 +28,7 @@ const PHONE_RULES = [
   { code: '+974', country: 'Qatar',        digits: 8 },
   { code: '+65',  country: 'Singapore',    digits: 8 },
   { code: '+60',  country: 'Malaysia',     digits: 9 },
-]
+];
 
 const NAME_PATTERN = /^[A-Za-z][A-Za-z.'-]*(?:\s[A-Za-z][A-Za-z.'-]*)*$/
 const validateName = (raw) => {
@@ -256,7 +255,7 @@ export default function ManageTeam() {
 
       <Modal isOpen={modalOpen} onClose={closeModal} title={editId ? 'Edit Team Member' : 'Add Team Member'} size="md">
         <form onSubmit={handleSubmit} className={styles.form} noValidate>
-          {/* Photo */}
+
           {photoPreview ? (
             <div className={styles.imageSection}>
               <DragZoomPositioner
@@ -342,5 +341,5 @@ export default function ManageTeam() {
         onCancel={() => setDeleteTarget(null)}
       />
     </div>
-  )
+  );
 }

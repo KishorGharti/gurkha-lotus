@@ -106,13 +106,6 @@ export default function Hero() {
               src={s.image} alt="" loading={i === current ? 'eager' : 'lazy'}
               fetchPriority={i === current ? 'high' : 'auto'}
               className={`${styles.slideImg} ${loadedIds[s.id] ? styles.slideImgLoaded : ''}`}
-              // Preloading (see app/layout.jsx) means the browser can finish
-              // fetching this image, and fire its native `load` event, before
-              // React finishes hydrating and attaches `onLoad` below — that
-              // race would leave the image stuck at opacity:0 forever, since
-              // the handler that reveals it never runs. The ref callback below
-              // runs as soon as this node is committed and catches that case
-              // by checking `.complete` directly, regardless of event timing.
               ref={(el) => {
                 if (el?.complete && el.naturalWidth > 0) {
                   setLoadedIds(prev => (prev[s.id] ? prev : { ...prev, [s.id]: true }))
@@ -151,7 +144,6 @@ export default function Hero() {
         ))}
       </div>
 
-
     </div>
-  )
+  );
 }

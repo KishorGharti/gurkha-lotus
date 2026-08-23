@@ -9,7 +9,7 @@
   padding: 0 24px;
 }
 
-/* ── Row: info + map side by side ── */
+
 .row {
   display: flex;
   align-items: flex-start;
@@ -20,7 +20,7 @@
 
 }
 
-/* ── Top grid ── */
+
 .top {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -29,7 +29,7 @@
   flex: 1 1 480px;
 }
 
-/* ── Brand ── */
+
 .logo {
   display: flex;
   align-items: center;
@@ -67,7 +67,7 @@
   max-width: 500px;
 }
 
-/* ── Column titles ── */
+
 .colTitle {
   font-family: 'Oswald', sans-serif;
   font-size: 1rem;
@@ -78,7 +78,7 @@
   margin-bottom: 22px;
 }
 
-/* ── Contact list ── */
+
 .contactList {
   list-style: none;
   padding: 0;
@@ -102,7 +102,7 @@
   margin-top: 1px;
 }
 
-/* ── Contact form ── */
+
 .form {
   display: flex;
   flex-direction: column;
@@ -183,7 +183,7 @@
   line-height: 1.6;
 }
 
-/* ── Map ── */
+
 .mapSection {
   flex: 1 1 480px;
   padding: 72px 0 12px;
@@ -205,7 +205,7 @@
   border: 0;
 }
 
-/* ── Bottom bar ── */
+
 .bottom {
   border-top: 1px solid rgba(201, 160, 68, 0.1);
   padding: 22px 0;
@@ -219,7 +219,7 @@
   color: var(--color-text-dim);
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 860px) {
   .top {
     grid-template-columns: 1fr 1fr;

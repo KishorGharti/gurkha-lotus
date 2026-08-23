@@ -5,9 +5,6 @@ async function request(path, { method = 'GET', body } = {}) {
   const res = await fetch(`${BASE}${path}`, {
     method,
     credentials: 'include',
-    // The admin panel must never read a cached response: after saving a
-    // service or team member, a refresh was coming back from the browser's
-    // HTTP cache and showing the pre-edit list.
     cache: 'no-store',
     headers: isFormData || !body ? {} : { 'Content-Type': 'application/json' },
     body: isFormData ? body : body ? JSON.stringify(body) : undefined,

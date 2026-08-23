@@ -25,7 +25,7 @@
   justify-content: space-between;
 }
 
-/* ── Logo ── */
+
 .logo {
   display: flex;
   align-items: center;
@@ -68,14 +68,14 @@
   margin-top: 2px;
 }
 
-/* ── Right-side group (theme toggle, hamburger, links) ── */
+
 .navRight {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-/* ── Theme toggle ── */
+
 .themeToggle {
   display: flex;
   align-items: center;
@@ -97,7 +97,7 @@
   transform: translateY(-1px);
 }
 
-/* ── Nav links ── */
+
 .navLinks {
   display: flex;
   align-items: center;
@@ -162,7 +162,7 @@
   box-shadow: 0 4px 16px rgba(201, 160, 68, 0.4);
 }
 
-/* ── Hamburger ── */
+
 .menuBtn {
   display: none;
   flex-direction: column;
@@ -196,7 +196,7 @@
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 900px) {
   .menuBtn {
     display: flex;

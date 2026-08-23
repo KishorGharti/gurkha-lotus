@@ -13,15 +13,11 @@ export default function AdminLogin() {
   const [form, setForm] = useState({ username: '', password: '' })
   const [showPass, setShowPass] = useState(false)
   const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
 
-  // react-router's <Navigate to="/admin" replace/> equivalent — Next's client
-  // router has no declarative redirect, so this effect does the same thing.
-  // Gated on `ready` so this doesn't fire on the placeholder `isAuth === false`
-  // that every client mount starts with (see AdminAuthContext).
   useEffect(() => {
     if (ready && isAuth) router.replace('/admin')
-  }, [ready, isAuth, router])
+  }, [ready, isAuth, router]);
 
   if (isAuth) return null
 
@@ -43,7 +39,7 @@ export default function AdminLogin() {
   return (
     <div className={styles.page}>
       <div className={styles.card}>
-        {/* Logo */}
+
         <div className={styles.logoWrap}>
           {logoUrl ? (
             <img src={logoUrl} alt="" className={styles.svg} />
@@ -122,5 +118,5 @@ export default function AdminLogin() {
         <a href="/" className={styles.backLink}>← Back to Website</a>
       </div>
     </div>
-  )
+  );
 }

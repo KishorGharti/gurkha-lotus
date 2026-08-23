@@ -22,15 +22,7 @@ function writeCache(data) {
 }
 
 export function PhotosProvider({ children, initialPhotos }) {
-  // `initialPhotos` comes from the root layout's server-side render (see
-  // app/layout.jsx) — it's part of the RSC payload, so the server and the
-  // client's first render both see the exact same value, no hydration
-  // mismatch. This is what lets the browser start downloading the hero image
-  // straight from the initial HTML instead of waiting for a client-side
-  // fetch('/api/photos') after hydration. localStorage, by contrast, isn't
-  // available on the server at all — reading it directly here (rather than in
-  // the effect below) would diverge between server and client and mismatch.
-  const [photos, setPhotos] = useState(initialPhotos || {})
+  const [photos, setPhotos] = useState(initialPhotos || {});
   const [loaded, setLoaded] = useState(!!initialPhotos)
 
   const refresh = useCallback((retriesLeft = 2) => {

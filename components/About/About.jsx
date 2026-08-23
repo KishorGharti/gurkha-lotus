@@ -48,10 +48,6 @@ export default function About() {
                 <img
                   src={optimizedImageUrl(aboutPhoto.url, { width: imgError ? 1500 : zoomedWidth(1500, aboutPhoto.zoom) })} alt="Gurkha Lotus Boot Camp training ground"
                   className={`${styles.aboutImg} ${imgLoaded ? styles.aboutImgLoaded : ''}`}
-                  // Same race as Hero.jsx: the image can finish loading (it's
-                  // part of the server-rendered HTML now) before React attaches
-                  // onLoad during hydration, leaving it stuck at opacity:0. The
-                  // ref callback catches that by checking `.complete` directly.
                   ref={(el) => { if (el?.complete && el.naturalWidth > 0) setImgLoaded(true) }}
                   onLoad={() => setImgLoaded(true)}
                   onError={() => setImgError(true)}
@@ -118,5 +114,5 @@ export default function About() {
         </div>
       </div>
     </div>
-  )
+  );
 }

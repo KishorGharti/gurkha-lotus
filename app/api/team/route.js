@@ -13,13 +13,9 @@ const getInitials = (name) =>
 const clampNum = (v, min, max, fallback) => {
   const n = Number(v)
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback
-}
+};
 
-// This GET takes no params or cookies, so `next build` would otherwise treat it
-// as static and bake a build-time snapshot of the team into the output — every
-// request then replayed that snapshot and admin edits never appeared. Same
-// force-dynamic as app/api/photos/route.js.
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {

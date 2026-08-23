@@ -29,9 +29,8 @@ export async function POST(request, { params }) {
     }
 
     const form = await request.formData()
-    const file = form.get('image')
+    const file = form.get('image');
 
-    // No new file — this is a drag/zoom position update for the existing photo.
     if (!(file instanceof File) || file.size === 0) {
       if (form.get('cropX') === null) {
         return NextResponse.json({ success: false, message: 'No image file provided' }, { status: 400 })

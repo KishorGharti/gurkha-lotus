@@ -9,7 +9,7 @@
   padding: 0 24px;
 }
 
-/* ── Two-column layout ── */
+
 .grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -18,7 +18,7 @@
   margin-bottom: 80px;
 }
 
-/* ── Image column ── */
+
 .imageCol {
   position: relative;
 }
@@ -82,7 +82,7 @@
   pointer-events: none;
 }
 
-/* ── Text column ── */
+
 .textCol {
   padding: 16px 0;
 }
@@ -119,7 +119,7 @@
   font-size: 0.93rem;
 }
 
-/* ── Highlights list ── */
+
 .highlights {
   list-style: none;
   padding: 0;
@@ -164,7 +164,7 @@
   box-shadow: 0 6px 26px rgba(201, 160, 68, 0.32);
 }
 
-/* ── Stats bar ── */
+
 .statsBar {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -199,7 +199,7 @@
   letter-spacing: 2.5px;
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;

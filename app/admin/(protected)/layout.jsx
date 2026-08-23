@@ -19,27 +19,20 @@ const SIDEBAR_LINKS = [
   { to: '/admin/photos', label: 'Manage Photos', icon: '🖼', end: false },
   { to: '/admin/services', label: 'Services', icon: '◈', end: false },
   { to: '/admin/team', label: 'Our Team', icon: '◉', end: false },
-]
+];
 
-// react-router's NavLink `end` matching, ported to Next's usePathname().
 const isLinkActive = (pathname, to, end) =>
-  end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`)
+  end ? pathname === to : pathname === to || pathname.startsWith(`${to}/`);
 
 export default function AdminLayout({ children }) {
   const { isAuth, ready, logout } = useAdminAuth()
   const router = useRouter()
   const pathname = usePathname()
-  const logoUrl = useLogo()
+  const logoUrl = useLogo();
 
-  // Same effect as the old ProtectedRoute wrapping this layout in App.jsx —
-  // `<Navigate to="/admin/login" replace/>` ported to Next's client router.
-  // Gated on `ready`: isAuth starts `false` on every client mount until the
-  // sessionStorage check resolves (see AdminAuthContext), so redirecting on
-  // that placeholder value would bounce an already-logged-in admin to
-  // /admin/login on every refresh.
   useEffect(() => {
     if (ready && !isAuth) router.replace('/admin/login')
-  }, [ready, isAuth, router])
+  }, [ready, isAuth, router]);
 
   if (!ready || !isAuth) return null
 
@@ -52,9 +45,9 @@ export default function AdminLayout({ children }) {
 
   return (
     <div className={styles.layout}>
-      {/* ── Sidebar ── */}
+
       <aside className={styles.sidebar} aria-label="Admin navigation">
-        {/* Logo */}
+
         <div className={styles.sidebarLogo}>
           {logoUrl ? (
             <img src={logoUrl} alt="" className={styles.logoSvg} />
@@ -73,7 +66,6 @@ export default function AdminLayout({ children }) {
           </div>
         </div>
 
-        {/* Navigation */}
         <nav className={styles.nav} aria-label="Admin sections">
           <p className={styles.navGroup}>Management</p>
           {SIDEBAR_LINKS.map(({ to, label, icon, end }) => (
@@ -95,7 +87,6 @@ export default function AdminLayout({ children }) {
           </a>
         </nav>
 
-        {/* Logout */}
         <div className={styles.sidebarFooter}>
           <div className={styles.adminBadge}>
             <span className={styles.adminDot} aria-hidden="true" />
@@ -107,7 +98,6 @@ export default function AdminLayout({ children }) {
         </div>
       </aside>
 
-      {/* ── Main area ── */}
       <div className={styles.main}>
         <header className={styles.topbar}>
           <div>
@@ -124,5 +114,5 @@ export default function AdminLayout({ children }) {
         </div>
       </div>
     </div>
-  )
+  );
 }

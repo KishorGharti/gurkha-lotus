@@ -5,7 +5,7 @@
   position: relative;
 }
 
-/* ── Toast ── */
+
 .toast {
   position: fixed;
   bottom: 28px;
@@ -26,7 +26,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Header ── */
+
 .pageHeader {
   display: flex;
   align-items: flex-start;
@@ -75,14 +75,14 @@
   cursor: not-allowed;
 }
 
-/* ── Grid ── */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 18px;
 }
 
-/* ── Card ── */
+
 .card {
   background: var(--color-surface);
   border: 1px solid rgba(201, 160, 68, 0.1);
@@ -218,7 +218,7 @@
   background: rgba(220, 60, 60, 0.08);
 }
 
-/* Empty state */
+
 .emptyState {
   grid-column: 1 / -1;
   display: flex;
@@ -238,14 +238,14 @@
   font-size: 2rem;
 }
 
-/* ── Modal form ── */
+
 .form {
   display: flex;
   flex-direction: column;
   gap: 18px;
 }
 
-/* Photo upload */
+
 .photoSection {
   display: flex;
   gap: 18px;
@@ -330,7 +330,7 @@
   color: var(--color-text-dim);
 }
 
-/* Drag-zoom photo positioner */
+
 .imageSection {
   display: flex;
   flex-direction: column;
@@ -417,7 +417,7 @@
   border-color: rgba(201, 160, 68, 0.45);
 }
 
-/* Field-level validation */
+
 .formInputErr {
   border-color: rgba(224, 96, 96, 0.6);
 }
@@ -427,7 +427,7 @@
   color: var(--color-error);
 }
 
-/* Form actions */
+
 .formActions {
   display: flex;
   gap: 12px;
@@ -473,7 +473,7 @@
   background: var(--color-accent-light);
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);

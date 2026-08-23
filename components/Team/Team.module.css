@@ -49,14 +49,14 @@
   line-height: 1.75;
 }
 
-/* ── Grid ── */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
 }
 
-/* ── Card ── */
+
 .card {
   background: var(--color-surface);
   border: 1px solid rgba(201, 160, 68, 0.1);
@@ -72,7 +72,7 @@
   box-shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
 }
 
-/* ── Avatar ── */
+
 .avatarWrap {
   width: 100%;
   aspect-ratio: 1;
@@ -101,7 +101,7 @@
   user-select: none;
 }
 
-/* ── Info ── */
+
 .info {
   padding: 22px 20px 26px;
 }
@@ -154,7 +154,7 @@
   color: var(--color-accent);
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 1000px) {
   .grid {
     grid-template-columns: repeat(2, 1fr);

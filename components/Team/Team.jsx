@@ -3,25 +3,17 @@
 import { useState, useEffect } from 'react'
 import styles from './Team.module.css'
 
-const facebookIcon = '/facebook.svg'
+const facebookIcon = '/facebook.svg';
 
-// `initialTeam` is rendered on the server (see app/page.jsx) from the database,
-// so the first paint is already the real roster. There is deliberately no
-// hardcoded fallback list here any more: the old DEFAULT_TEAM array meant a
-// failed/slow fetch left visitors reading four members who aren't in the
-// database.
 export default function Team({ initialTeam = [] }) {
-  const [team, setTeam] = useState(initialTeam)
+  const [team, setTeam] = useState(initialTeam);
 
-  // Server render already gave us the current roster; this only catches edits
-  // made after the page was served. `no-store` stops the browser replaying a
-  // cached copy of the response on refresh.
   useEffect(() => {
     fetch('/api/team', { cache: 'no-store' })
       .then(r => r.json())
       .then(d => { if (d.success) setTeam(d.data) })
       .catch(() => {})
-  }, [])
+  }, []);
 
   return (
     <div className={styles.team}>

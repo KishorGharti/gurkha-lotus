@@ -23,13 +23,9 @@ export default function Navbar() {
   const logoUrl = useLogo()
 
   const handleScroll = useCallback(() => {
-    setScrolled(window.scrollY > 50)
+    setScrolled(window.scrollY > 50);
 
-    // Near the bottom of the page, always highlight the last section — its
-    // offsetTop can sit beyond the maximum reachable scroll position when the
-    // section itself is shorter than the viewport, so the offset check below
-    // would never match it and the previous section would stay active forever.
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2
+    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
     if (atBottom) {
       setActiveSection(SECTIONS[SECTIONS.length - 1])
       return
@@ -48,14 +44,13 @@ export default function Navbar() {
   useEffect(() => {
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [handleScroll])
+  }, [handleScroll]);
 
-  // Close mobile menu on resize to desktop
   useEffect(() => {
     const onResize = () => { if (window.innerWidth > 900) setMenuOpen(false) }
     window.addEventListener('resize', onResize)
     return () => window.removeEventListener('resize', onResize)
-  }, [])
+  }, []);
 
   const scrollTo = (e, href) => {
     e.preventDefault()
@@ -70,7 +65,7 @@ export default function Navbar() {
       aria-label="Main navigation"
     >
       <div className={styles.container}>
-        {/* Logo */}
+
         <a href="#home" className={styles.logo} onClick={(e) => scrollTo(e, '#home')} aria-label="Gurkha Lotus Boot Camp — go to home">
           <div className={styles.logoIcon}>
             {logoUrl ? (
@@ -92,7 +87,7 @@ export default function Navbar() {
         </a>
 
         <div className={styles.navRight}>
-          {/* Hamburger */}
+
           <button
             className={`${styles.menuBtn} ${menuOpen ? styles.menuBtnActive : ''}`}
             onClick={() => setMenuOpen((v) => !v)}
@@ -104,7 +99,6 @@ export default function Navbar() {
             <span />
           </button>
 
-          {/* Links */}
           <ul className={`${styles.navLinks} ${menuOpen ? styles.navLinksOpen : ''}`} role="menubar">
             {NAV_LINKS.map(({ href, label }) => (
               <li key={href} role="none">
@@ -125,7 +119,6 @@ export default function Navbar() {
             </li>
           </ul>
 
-          {/* Theme toggle — pinned at the very top-right corner */}
           <button
             type="button"
             className={styles.themeToggle}
@@ -138,5 +131,5 @@ export default function Navbar() {
         </div>
       </div>
     </nav>
-  )
+  );
 }

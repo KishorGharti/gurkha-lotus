@@ -8,13 +8,9 @@ import { handleError } from '@/lib/errors.js'
 const TITLE_WORD_LIMIT = 10
 const DESCRIPTION_WORD_LIMIT = 300
 
-const limitWords = (text, max) => text.trim().split(/\s+/).slice(0, max).join(' ')
+const limitWords = (text, max) => text.trim().split(/\s+/).slice(0, max).join(' ');
 
-// This GET takes no params or cookies, so `next build` would otherwise treat it
-// as static and bake a build-time snapshot of the services into the output —
-// every request then replayed that snapshot and admin edits never appeared.
-// Same force-dynamic as app/api/photos/route.js.
-export const dynamic = 'force-dynamic'
+export const dynamic = 'force-dynamic';
 
 export async function GET() {
   try {

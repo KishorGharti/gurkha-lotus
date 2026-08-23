@@ -5,7 +5,7 @@
   position: relative;
 }
 
-/* ── Toast ── */
+
 .toast {
   position: fixed;
   bottom: 28px;
@@ -26,7 +26,7 @@
   to   { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Notice ── */
+
 .notice {
   display: flex;
   align-items: flex-start;
@@ -47,7 +47,7 @@
   font-size: 0.78rem;
 }
 
-/* ── Section ── */
+
 .section { }
 
 .sectionTitle {
@@ -60,7 +60,7 @@
   margin-bottom: 16px;
 }
 
-/* ── Cards grid ── */
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
@@ -79,7 +79,7 @@
   border-color: rgba(201, 160, 68, 0.25);
 }
 
-/* Preview */
+
 .preview {
   position: relative;
   width: 100%;
@@ -103,7 +103,7 @@
   padding: 18px 16px;
 }
 
-/* Save/Cancel for pending position changes */
+
 .positionActions {
   display: flex;
   justify-content: center;
@@ -229,7 +229,7 @@
   letter-spacing: 1px;
 }
 
-/* Card info */
+
 .cardInfo {
   padding: 14px 16px;
   display: flex;
@@ -303,7 +303,7 @@
   background: rgba(220, 60, 60, 0.1);
 }
 
-/* Team note */
+
 .teamNote {
   background: var(--color-surface);
   border: 1px solid rgba(201, 160, 68, 0.1);

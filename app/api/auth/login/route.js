@@ -6,20 +6,16 @@ import Admin from '@/models/admin.models.js'
 import { connectdb } from '@/lib/mongodb.js'
 import { sanitizeInput } from '@/lib/sanitize.js'
 import { checkRateLimit } from '@/lib/rateLimit.js'
-import { handleError } from '@/lib/errors.js'
+import { handleError } from '@/lib/errors.js';
 
-// Same cookie options as auth.controllers.js's COOKIE_OPTS, except maxAge is in
-// seconds here (next/headers cookies().set expects seconds, Express's res.cookie
-// expected milliseconds) — both work out to a 2 hour expiry.
 const COOKIE_OPTS = {
   httpOnly: true,
   secure: process.env.NODE_ENV === 'production',
   sameSite: 'strict',
   maxAge: 2 * 60 * 60,
-}
+};
 
-// Same 10-attempts-per-15-minutes limiter as auth.routes.js's loginLimiter.
-const LOGIN_LIMIT = { windowMs: 15 * 60 * 1000, max: 10 }
+const LOGIN_LIMIT = { windowMs: 15 * 60 * 1000, max: 10 };
 
 export async function POST(request) {
   try {

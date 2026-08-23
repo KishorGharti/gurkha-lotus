@@ -24,7 +24,7 @@
   box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
 }
 
-/* ── Logo ── */
+
 .logoWrap {
   text-align: center;
   margin-bottom: 36px;
@@ -54,7 +54,7 @@
   letter-spacing: 4px;
 }
 
-/* ── Form ── */
+
 .form {
   display: flex;
   flex-direction: column;
@@ -179,7 +179,7 @@
   to { transform: rotate(360deg); }
 }
 
-/* ── Hint ── */
+
 .hint {
   display: flex;
   flex-direction: column;

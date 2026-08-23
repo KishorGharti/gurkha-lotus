@@ -8,7 +8,7 @@
   justify-content: center;
 }
 
-/* ── Slide backgrounds ── */
+
 .slide {
   position: absolute;
   inset: 0;
@@ -43,7 +43,7 @@
   background-position: center;
 }
 
-/* Subtle diagonal texture */
+
 .pattern {
   position: absolute;
   inset: 0;
@@ -58,7 +58,7 @@
   pointer-events: none;
 }
 
-/* ── Content ── */
+
 .content {
   position: relative;
   z-index: 10;
@@ -121,7 +121,7 @@
   font-weight: 300;
 }
 
-/* ── CTA buttons ── */
+
 .actions {
   display: flex;
   gap: 16px;
@@ -172,7 +172,7 @@
   transform: translateY(-2px);
 }
 
-/* ── Arrows ── */
+
 .arrow {
   position: absolute;
   top: 50%;
@@ -205,7 +205,7 @@
   right: 28px;
 }
 
-/* ── Dot navigation ── */
+
 .dots {
   position: absolute;
   bottom: 88px;
@@ -232,7 +232,7 @@
   transform: scale(1.35);
 }
 
-/* ── Scroll hint ── */
+
 .scrollHint {
   position: absolute;
   bottom: 28px;
@@ -274,7 +274,7 @@
   100% { transform: translateY(11px); opacity: 0; }
 }
 
-/* ── Responsive ── */
+
 @media (max-width: 768px) {
   .arrow {
     width: 40px;

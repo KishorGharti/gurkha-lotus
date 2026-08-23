@@ -20,7 +20,7 @@ const nextConfig = {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]
   },
   experimental: {
-    serverComponentsExternalPackages: ['bcrypt', 'mongoose'],
+    serverComponentsExternalPackages: ['mongoose'],
     instrumentationHook: true,
   },
 }

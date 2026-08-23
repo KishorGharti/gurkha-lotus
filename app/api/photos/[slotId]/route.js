@@ -3,7 +3,6 @@ import Photo from '@/models/photo.models.js'
 import {
   uploadToCloudinary, deleteFromCloudinary, warmEagerTransform, buildEagerTransforms, SLOT_BASE_WIDTH,
 } from '@/lib/cloudinary.js'
-import { clearPhotoCache } from '@/lib/photoCache.js'
 import { connectdb } from '@/lib/mongodb.js'
 import { requireAuth } from '@/lib/auth.js'
 import { validateImageFile } from '@/lib/validateUpload.js'
@@ -46,7 +45,6 @@ export async function POST(request, { params }) {
         { returnDocument: 'after' }
       )
       if (!photo) return NextResponse.json({ success: false, message: 'Photo not found' }, { status: 404 })
-      clearPhotoCache()
       const baseWidth = SLOT_BASE_WIDTH[slotId]
       if (baseWidth) warmEagerTransform(photo.publicId, buildEagerTransforms(baseWidth, zoom)).catch(() => {})
       return NextResponse.json({ success: true, data: photoOut(photo) })
@@ -67,7 +65,6 @@ export async function POST(request, { params }) {
       { upsert: true, returnDocument: 'after' }
     )
 
-    clearPhotoCache()
     return NextResponse.json({ success: true, data: photoOut(photo) })
   } catch (err) {
     return handleError(err)
@@ -86,7 +83,6 @@ export async function DELETE(request, { params }) {
     const photo = await Photo.findOneAndDelete({ slotId })
     if (!photo) return NextResponse.json({ success: false, message: 'Photo not found' }, { status: 404 })
     if (photo.publicId) await deleteFromCloudinary(photo.publicId).catch(() => {})
-    clearPhotoCache()
     return NextResponse.json({ success: true, message: 'Photo removed' })
   } catch (err) {
     return handleError(err)

@@ -8,7 +8,7 @@ import { requireAuth } from '@/lib/auth.js'
 import { validateImageFile } from '@/lib/validateUpload.js'
 import { handleError } from '@/lib/errors.js'
 
-const VALID_SLOTS = ['hero-1', 'hero-2', 'hero-3', 'hero-4', 'about', 'logo']
+const VALID_SLOTS = ['hero-1', 'hero-2', 'hero-3', 'hero-4', 'about', 'logo', 'congrats']
 
 const clampNum = (v, min, max, fallback) => {
   const n = Number(v)

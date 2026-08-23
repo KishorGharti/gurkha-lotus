@@ -4,6 +4,7 @@ import About from '@/components/About/About'
 import Services from '@/components/Services/Services'
 import Team from '@/components/Team/Team'
 import Footer from '@/components/Footer/Footer'
+import CongratsPopup from '@/components/CongratsPopup/CongratsPopup'
 import { getServicesData, getTeamData } from '@/lib/getSiteData.js';
 
 export const dynamic = 'force-dynamic';
@@ -16,6 +17,7 @@ export default async function Home() {
 
   return (
     <div className="app">
+      <CongratsPopup />
       <Navbar />
       <main>
         <div id="home"><Hero /></div>

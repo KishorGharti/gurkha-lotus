@@ -10,6 +10,7 @@ import styles from './ManagePhotos.module.css'
 const HERO_CAPTION = 'This image is cropped to a 16:9 box in the homepage hero slideshow.'
 
 const PHOTO_SLOTS = [
+  { id: 'congrats', label: 'Popup Announcement', desc: 'Shown as a popup a moment after the homepage loads (e.g. to congratulate students on exam results). Visitors can close it, and it auto-closes after 1 minute. Remove the image to turn the popup off.', section: 'Popup Announcement' },
   { id: 'logo',   label: 'Site Logo', desc: 'Shown in the navbar, footer, and admin panel', section: 'Branding' },
   { id: 'hero-1', label: 'Hero Slide 1', desc: 'First slide — Elite Military Training',    section: 'Hero Slideshow', aspect: '16 / 9', caption: HERO_CAPTION },
   { id: 'hero-2', label: 'Hero Slide 2', desc: 'Second slide — Gurkha Legacy',            section: 'Hero Slideshow', aspect: '16 / 9', caption: HERO_CAPTION },

@@ -98,7 +98,7 @@ export default function Footer() {
 
         <div className={styles.bottom}>
           <p className={styles.copy}>&copy; {year} Gurkha Lotus Boot Camp. All rights reserved.</p>
-          <p className={styles.copy}>Developed by: Design Ghar</p>
+          <p className={styles.copy}>Developed by: Algora</p>
         </div>
       </div>
     </footer>

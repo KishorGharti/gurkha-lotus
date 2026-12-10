@@ -19,10 +19,7 @@ const nextConfig = {
   async headers() {
     return [{ source: '/:path*', headers: SECURITY_HEADERS }]
   },
-  experimental: {
-    serverComponentsExternalPackages: ['mongoose'],
-    instrumentationHook: true,
-  },
+serverExternalPackages: ['mongoose'],
 }
 
 export default nextConfig

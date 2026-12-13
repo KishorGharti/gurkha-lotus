@@ -28,7 +28,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const { title, description, features } = sanitizeInput(await request.json())
     if (!title?.trim() || !description?.trim()) {

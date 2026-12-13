@@ -4,7 +4,7 @@ import { handleError } from '@/lib/errors.js'
 
 export async function GET(request) {
   try {
-    const user = requireAuth(request)
+    const user = await requireAuth(request)
     return NextResponse.json({ success: true, userId: user.userId })
   } catch (err) {
     return handleError(err)

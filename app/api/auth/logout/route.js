@@ -5,8 +5,8 @@ import { handleError } from '@/lib/errors.js'
 
 export async function POST(request) {
   try {
-    requireAuth(request);
-    cookies().delete('token');
+    await requireAuth(request);
+    (await cookies()).delete('token');
     return NextResponse.json({ success: true, message: 'Logged out' })
   } catch (err) {
     return handleError(err)

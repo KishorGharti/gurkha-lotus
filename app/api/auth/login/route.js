@@ -46,7 +46,7 @@ export async function POST(request) {
     }
 
     const token = jwt.sign({ userId: admin._id }, process.env.JWT_SECRET, { expiresIn: '2h' })
-    cookies().set('token', token, COOKIE_OPTS)
+    (await cookies()).set('token', token, COOKIE_OPTS)
 
     return NextResponse.json({ success: true, message: 'Login successful' })
   } catch (err) {

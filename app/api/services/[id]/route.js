@@ -10,10 +10,11 @@ const DESCRIPTION_WORD_LIMIT = 300
 
 const limitWords = (text, max) => text.trim().split(/\s+/).slice(0, max).join(' ')
 
-export async function PUT(request, { params }) {
+export async function PUT(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const { title, description, features } = sanitizeInput(await request.json())
     if (!title?.trim() || !description?.trim()) {
@@ -36,10 +37,11 @@ export async function PUT(request, { params }) {
   }
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const service = await Service.findByIdAndDelete(params.id)
     if (!service) return NextResponse.json({ success: false, message: 'Service not found' }, { status: 404 })

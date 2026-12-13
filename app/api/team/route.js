@@ -33,7 +33,7 @@ export async function GET() {
 export async function POST(request) {
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const form = await request.formData()
     const fields = sanitizeInput({

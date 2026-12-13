@@ -15,10 +15,11 @@ const clampNum = (v, min, max, fallback) => {
   return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fallback
 }
 
-export async function PUT(request, { params }) {
+export async function PUT(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const form = await request.formData()
     const fields = sanitizeInput({
@@ -75,10 +76,11 @@ export async function PUT(request, { params }) {
   }
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const member = await TeamMember.findByIdAndDelete(params.id)
     if (!member) return NextResponse.json({ success: false, message: 'Team member not found' }, { status: 404 })

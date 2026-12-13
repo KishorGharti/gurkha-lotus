@@ -17,10 +17,11 @@ const clampNum = (v, min, max, fallback) => {
 
 const photoOut = (p) => ({ slotId: p.slotId, url: p.url, name: p.name, cropX: p.cropX, cropY: p.cropY, zoom: p.zoom })
 
-export async function POST(request, { params }) {
+export async function POST(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const { slotId } = params
     if (!VALID_SLOTS.includes(slotId)) {
@@ -71,10 +72,11 @@ export async function POST(request, { params }) {
   }
 }
 
-export async function DELETE(request, { params }) {
+export async function DELETE(request, props) {
+  const params = await props.params;
   try {
     connectdb()
-    requireAuth(request)
+    await requireAuth(request)
 
     const { slotId } = params
     if (!VALID_SLOTS.includes(slotId)) {

@@ -45,8 +45,14 @@ export async function POST(request) {
       return NextResponse.json({ success: false, message: 'Invalid credentials' }, { status: 401 })
     }
 
-    const token = jwt.sign({ userId: admin._id }, process.env.JWT_SECRET, { expiresIn: '2h' })
-    (await cookies()).set('token', token, COOKIE_OPTS)
+    const token = jwt.sign(
+  { userId: admin._id },
+  process.env.JWT_SECRET,
+  { expiresIn: '2h' }
+);
+
+const cookieStore = await cookies();
+cookieStore.set('token', token, COOKIE_OPTS);
 
     return NextResponse.json({ success: true, message: 'Login successful' })
   } catch (err) {
